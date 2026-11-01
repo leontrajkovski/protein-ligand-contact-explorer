@@ -1,0 +1,5 @@
+biopython
+numpy
+pandas
+streamlit
+py3Dmol
