@@ -1,17 +1,27 @@
-Protein–Ligand Contact Explorer
+# Protein–Ligand Contact Explorer
 
-Small Streamlit app for exploring geometric contacts between a ligand and amino-acid residues in a PDB structure.
+[Open the live application](https://protein-ligand-contact-explorer.onrender.com/)
 
-What it does:
-Choose a protein chain, ligand, and distance cutoff. The app reports each nearby residue’s minimum heavy-atom distance and the number of atom pairs within the cutoff. Results appear in a sortable table, can be downloaded as CSV, and are shown in an interactive 3D view.
+A Streamlit app for browsing geometric contacts between a ligand and amino-acid residues in a PDB structure.
 
-Run on Windows:
+In short: pick a protein chain, a ligand, and a distance cutoff, and it will output, for each residue near the ligand, the shortest distance between any of its heavy atoms and any heavy atom of the ligand, plus the count of heavy atom pairs within the distance cutoff, in an interactive table and 3D display. The table may be sorted, and downloaded as CSV.
+
+## On Windows run
+
+```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
-Example structure:
-The bundled example is RCSB PDB 1IEP: mouse c-Abl kinase bound to imatinib (STI-571), described by Nagar et al. (2002).
+## Example structure
 
-Scientific limits:
-Distances and contact counts describe the coordinates in the structure file. They do not predict binding affinity or biological effectiveness. The app analyzes the first model in a PDB file.
+included example is from [RCSB PDB 1IEP](https://www.rcsb.org/structure/1IEP), mouse c-Abl kinase in complex with imatinib (STI-571), Nagar et al. (2002).
+
+![Contact results](contacts.png)
+
+![3D molecular visualization](structure.png)
+
+## Scientific caveats
+
+Distances and contact counts refer to coordinates in a PDB structure, not to binding free energies or to binding affinity in an experiment, and only to the first model of a PDB file.
